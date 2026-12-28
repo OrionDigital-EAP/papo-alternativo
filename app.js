@@ -66,13 +66,6 @@
   });
   window.addEventListener("resize",function(){if(innerWidth>1080)closeMenu()});
 })();
-(function(){
-  var p=location.pathname,onHome=/\/(index\.html)?$/.test(p);
-  if(!onHome)return;
-  Array.prototype.forEach.call(document.querySelectorAll('a[aria-label*="início"],a[aria-label*="inicial"]'),function(a){
-    a.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
-  });
-})();
 
 /* título de editoria: encaixa na área clara, ao lado da divisão */
 (function(){
@@ -182,3 +175,15 @@ window.PA_RUN=function(){
 ;(function(){var l=document.querySelector('.hero-logo'),h=document.querySelector('.hero');if(!l||!h)return;function f(){if(innerWidth<1024){h.style.removeProperty('--ht-w');return}h.style.setProperty('--ht-w',Math.max(60,Math.round(l.getBoundingClientRect().left-h.getBoundingClientRect().left))+'px')}f();addEventListener('resize',f);addEventListener('load',f)})();
 
 ;(function(){var need=document.querySelector("[data-pid],[data-more],#ler-box");if(!need)return;var ROOT=document.body.getAttribute("data-root")||"";var sc=document.createElement("script");sc.src=ROOT+"data/indice.js";sc.fetchPriority="low";sc.onload=function(){window.PA_RUN()};document.head.appendChild(sc)})();
+
+;(function(){
+  if(!("IntersectionObserver" in window))return;
+  var els=document.querySelectorAll(".pcard");
+  if(!els.length)return;
+  document.documentElement.classList.add("js-reveal");
+  els.forEach(function(el){el.classList.add("reveal")});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+  },{rootMargin:"0px 0px -10% 0px",threshold:.05});
+  els.forEach(function(el){io.observe(el)});
+})();
